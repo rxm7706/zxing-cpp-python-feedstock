@@ -1,13 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
 context:
-  version: "3.2.1"
+  version: "3.2.2"
 
 package:
   name: zxing-cpp-python
   version: ${{ version }}
 
 source:
-  - url: https://files.pythonhosted.org/packages/source/z/zxing-cpp/zxing_cpp-${{ version }}.tar.gz
-    sha256: 3ca281c3755087bfdc0ce0b234cea0e00a8b85835036e6bbda344a4d7c658a02
+  url: https://files.pythonhosted.org/packages/source/z/zxing-cpp/zxing_cpp-${{ version }}.tar.gz
+  sha256: bf36676ab13f5c9f084ade185b9bdafd590f7a88eba9f3aec56f1c61483d303f
 
 build:
   number: 0
@@ -18,7 +21,7 @@ requirements:
     - ${{ compiler('c') }}
     - ${{ compiler('cxx') }}
     - ${{ stdlib('c') }}
-    - cmake >=3.21
+    - cmake
     - if: not win
       then:
         - make
@@ -30,7 +33,7 @@ requirements:
         - nanobind
   host:
     - python
-    - scikit-build-core >=1.0
+    - scikit-build-core >=0.12
     - nanobind >=2.11.0
     - pip
   run:
